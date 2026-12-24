@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>پرتفولیو و نمونه‌کارها | محمدعلی حسینی</title>
+
+  <meta name="description" content="مشاهده نمونه‌کارها و پروژه‌های محمدعلی حسینی؛ مجموعه‌ای از ویدیوهای تبلیغاتی، پروژه‌های توسعه وب و فعالیت‌های تکنولوژیک.">
+
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#10141b">
+
+  <link rel="canonical" href="https://mohammad-ali-hussaini.github.io/portfolio.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_AF">
+  <meta property="og:site_name" content="MAH">
+  <meta property="og:title" content="پرتفولیو و نمونه‌کارها | محمدعلی حسینی">
+  <meta property="og:description" content="نمونه‌ویدیوها، پروژه‌های توسعه وب و کارهای منتخب محمدعلی حسینی را مشاهده کنید.">
+  <meta property="og:url" content="https://mohammad-ali-hussaini.github.io/portfolio.html">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="پرتفولیو و نمونه‌کارها | محمدعلی حسینی">
+  <meta name="twitter:description" content="مشاهده پروژه‌ها و نمونه‌کارهای محمدعلی حسینی در زمینه ویدیو و تکنولوژی.">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <style>
+    .portfolio-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}
+    .portfolio-search{flex:1 1 240px;max-width:430px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;outline:none}
+    .portfolio-search:focus{border-color:var(--accent)}
+    .filter-list{display:flex;gap:8px;flex-wrap:wrap}
+    .filter-btn{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer;font:inherit;font-size:13px}
+    .filter-btn.active{background:rgba(66,214,194,.12);border-color:rgba(66,214,194,.45);color:var(--accent)}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:58px}
+    .project-card{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
+    .project-media{position:relative;background:#080c11;aspect-ratio:16/9;display:grid;place-items:center}
+    .project-media video{display:block;width:100%;height:100%;max-height:440px;object-fit:contain;background:#080c11}
+    .project-media .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .project-media .play-hint{position:absolute;pointer-events:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#10141bcc;border:1px solid #ffffff55;color:white;font-size:23px}
+    .project-info{padding:18px 20px 20px}
+    .project-info h2{font-size:19px;line-height:1.6;margin:0 0 6px;overflow-wrap:anywhere}
+    .project-category{display:inline-block;color:var(--accent);font-size:12px;margin-bottom:9px}
+    .project-caption{color:var(--muted);line-height:1.95;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .portfolio-empty{grid-column:1/-1;text-align:center;padding:30px 18px;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
+    .portfolio-footnote{color:var(--muted);font-size:13px;margin:-30px 0 50px}
+    .services-promo{grid-column:1/-1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:25px 28px;border:1px solid rgba(66,214,194,.3);border-radius:18px;background:radial-gradient(ellipse at 90% 0%,rgba(66,214,194,.16),transparent 48%),linear-gradient(120deg,#17232d,#111a23)}
+    .services-promo:before{content:"";position:absolute;left:-35px;bottom:-80px;width:190px;height:190px;border:1px solid rgba(66,214,194,.15);border-radius:50%;box-shadow:0 0 0 22px rgba(66,214,194,.025),0 0 0 45px rgba(66,214,194,.02)}
+    .promo-copy{position:relative;z-index:1;max-width:650px}
+    .promo-kicker{display:inline-block;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.5px;margin-bottom:5px}
+    .promo-copy h2{font-size:21px;margin:0 0 5px;line-height:1.6}
+    .promo-copy p{margin:0;color:#b3c0cc;line-height:1.9;font-size:14px}
+    .promo-link{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;background:var(--accent);color:#071411;font-weight:800;transition:transform .2s,box-shadow .2s}
+    .promo-link:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(66,214,194,.2)}
+    .promo-link span{font-size:19px;line-height:1}
+    @media(max-width:700px){.services-promo{align-items:flex-start;flex-direction:column;padding:21px}.promo-copy h2{font-size:19px}.promo-link{width:100%}.portfolio-grid{grid-template-columns:1fr;gap:15px}.project-info{padding:16px}.portfolio-toolbar{align-items:stretch}.portfolio-search{max-width:none;flex-basis:100%}}
+  </style>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<style id="mah-refresh">
+:root{color-scheme:dark}
+.skeleton{position:relative;overflow:hidden;background:#202a35;border-radius:12px;min-height:18px}
+.skeleton:after{content:"";position:absolute;inset:0;transform:translateX(100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);animation:mah-shimmer 1.35s infinite}
+.skeleton-line{height:14px;margin:12px 0}.skeleton-line.short{width:48%}.skeleton-line.medium{width:76%}.skeleton-media{aspect-ratio:16/9;width:100%;border-radius:12px}.skeleton-card{padding:18px;border:1px solid rgba(255,255,255,.07);border-radius:16px;background:var(--surface,#171e28)}
+.social-section{padding:22px 0 28px}.social-title{font-size:14px;color:var(--muted,#aab5c3);margin:0 0 13px}.social-links{display:flex;gap:10px;flex-wrap:wrap}.social-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:12px;background:var(--surface,#171e28);color:var(--text,#edf4fa);font-size:13px;transition:border-color .2s,transform .2s}.social-link:hover{border-color:#42d6c2;transform:translateY(-2px)}.social-link b{color:#42d6c2;font-size:15px}.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#42d6c2;font-size:12px;font-weight:800;letter-spacing:.8px}.hero-kicker:before{content:"";width:22px;height:2px;background:#42d6c2}.hero-description{max-width:650px;line-height:2.05;color:var(--muted,#aab5c3)}.hero h1{line-height:1.5}.no-ai-tag{display:inline-flex;margin:10px 0 0;padding:7px 11px;border:1px solid rgba(66,214,194,.32);border-radius:999px;color:#8ce8db;background:rgba(66,214,194,.07);font-size:12px;font-weight:700}
+@keyframes mah-shimmer{100%{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.skeleton:after{animation:none}.social-link{transition:none}}
+</style>
+
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">MAH<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">منو</button>
+      <nav class="desktop-nav" aria-label="منوی اصلی">
+        <a href="index.html">خانه</a>
+        <a href="about.html">درباره من</a>
+        <a href="updates.html">آپدیت‌ها</a>
+        <a class="active" href="portfolio.html">پرتفولیو</a>
+        <a href="services.html">خدمات</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <div class="eyebrow">SELECTED WORK</div>
+      <h1>پرتفولیو</h1>
+      <p>نمونه‌کارها و پروژه‌هایی که ساخته‌ام یا روی آن‌ها کار کرده‌ام.</p>
+    </section>
+
+    <section class="portfolio-toolbar" aria-label="جست‌وجو و دسته‌بندی">
+      <input id="portfolioSearch" class="portfolio-search" type="search" placeholder="جست‌وجو در نمونه‌کارها..." aria-label="جست‌وجو در نمونه‌کارها">
+      <div id="categoryFilters" class="filter-list"></div>
+    </section>
+
+    <section id="portfolioGrid" class="portfolio-grid" aria-live="polite">
+      <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line medium"></div><div class="skeleton skeleton-line"></div></div><div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line medium"></div><div class="skeleton skeleton-line"></div></div>
+    </section>
+    <p class="portfolio-footnote">می‌خواهی پروژه ات را شروع کنی؟ می‌توانی از بخش خدمات سفارش بدهی.</p>
+  </main>
+
+  <section class="container social-section" aria-label="شبکه‌های اجتماعی">
+    <h2 class="social-title">در ارتباط باشیم</h2>
+    <div class="social-links">
+      <a class="social-link" href="https://www.facebook.com/mohammad.ali.hussaini.tech" target="_blank" rel="noopener noreferrer"><b>f</b> Facebook</a>
+      <a class="social-link" href="https://www.instagram.com/mohammad.ali.hussaini.tech" target="_blank" rel="noopener noreferrer"><b>◎</b> Instagram</a>
+      <a class="social-link" href="https://github.com/mohammad-ali-hussaini" target="_blank" rel="noopener noreferrer"><b>⌘</b> GitHub</a>
+      <a class="social-link" href="https://www.linkedin.com/in/mohammad-ali-hussaini" target="_blank" rel="noopener noreferrer"><b>in</b> LinkedIn</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> MAH · Learn. Build. Grow.</div>
+  </footer>
+  <nav class="mobile-nav" aria-label="ناوبری موبایل">
+    <a href="index.html">خانه</a>
+    <a href="about.html">درباره</a>
+    <a href="updates.html">آپدیت‌ها</a>
+    <a class="active" href="portfolio.html">پرتفولیو</a>
+    <a href="services.html">خدمات</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const grid = document.getElementById("portfolioGrid");
+    const search = document.getElementById("portfolioSearch");
+    const filters = document.getElementById("categoryFilters");
+    const VIDEO_BUCKET = "portfolio-videos";
+    const THUMB_BUCKET = "portfolio-thumbnails";
+    let projects = [];
+    let activeCategory = "همه";
+
+    function publicFile(bucket, path) {
+      if (!path || !siteDb) return "";
+      return siteDb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+    }
+
+    function showEmpty(message) {
+      const box = document.createElement("div");
+      box.className = "portfolio-empty";
+      box.textContent = message;
+      grid.replaceChildren(box);
+    }
+
+    function makeFilterButtons() {
+      const categories = ["همه", ...new Set(projects.map(p => (p.category || "").trim()).filter(Boolean))];
+      filters.replaceChildren();
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter-btn" + (category === activeCategory ? " active" : "");
+        button.textContent = category;
+        button.addEventListener("click", () => {
+          activeCategory = category;
+          makeFilterButtons();
+          renderProjects();
+        });
+        filters.append(button);
+      });
+    }
+
+    function createServicesPromo() {
+      const promo = document.createElement("aside");
+      promo.className = "services-promo";
+      const copy = document.createElement("div");
+      copy.className = "promo-copy";
+      const kicker = document.createElement("span");
+      kicker.className = "promo-kicker";
+      kicker.textContent = "LET'S WORK TOGETHER";
+      const heading = document.createElement("h2");
+      heading.textContent = "برای پروژه بعدی‌ات آماده‌ای؟";
+      const description = document.createElement("p");
+      description.textContent = "اگر به یک ویدیوی تبلیغاتی یا محتوای دیجیتال حرفه‌ای نیاز داری، خدمات را ببین و درخواستت را ثبت کن.";
+      copy.append(kicker, heading, description);
+      const link = document.createElement("a");
+      link.className = "promo-link";
+      link.href = "services.html#order";
+      link.append(document.createTextNode("مشاهده خدمات و ثبت سفارش "));
+      const arrow = document.createElement("span");
+      arrow.textContent = "←";
+      link.append(arrow);
+      promo.append(copy, link);
+      return promo;
+    }
+
+    function renderProjects() {
+      const term = search.value.trim().toLocaleLowerCase();
+      const visible = projects.filter(project => {
+        const text = `${project.title || ""} ${project.caption || ""} ${project.category || ""}`.toLocaleLowerCase();
+        const matchesText = text.includes(term);
+        const matchesCategory = activeCategory === "همه" || (project.category || "").trim() === activeCategory;
+        return matchesText && matchesCategory;
+      });
+
+      grid.replaceChildren();
+      if (!visible.length) {
+        showEmpty(projects.length ? "نمونه‌کاری با این مشخصات پیدا نشد." : "هنوز نمونه‌کاری منتشر نشده است.");
+        return;
+      }
+
+      visible.forEach((project, index) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        const media = document.createElement("div");
+        media.className = "project-media";
+
+        if (project.video_path) {
+          const video = document.createElement("video");
+          video.src = publicFile(VIDEO_BUCKET, project.video_path);
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "none";
+          video.setAttribute("controlsList", "nodownload");
+          if (project.thumbnail_path) video.poster = publicFile(THUMB_BUCKET, project.thumbnail_path);
+          video.setAttribute("aria-label", "ویدیوی نمونه‌کار: " + (project.title || ""));
+          media.append(video);
+        } else if (project.thumbnail_path) {
+          const image = document.createElement("img");
+          image.className = "thumb";
+          image.src = publicFile(THUMB_BUCKET, project.thumbnail_path);
+          image.alt = project.title || "تصویر نمونه‌کار";
+          image.loading = "lazy";
+          media.append(image);
+        } else {
+          const fallback = document.createElement("span");
+          fallback.className = "muted";
+          fallback.textContent = "پیش‌نمایش موجود نیست";
+          media.append(fallback);
+        }
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        if (project.category) {
+          const category = document.createElement("span");
+          category.className = "project-category";
+          category.textContent = project.category;
+          info.append(category);
+        }
+
+        const title = document.createElement("h2");
+        title.textContent = project.title || "بدون عنوان";
+        title.dir = "auto";
+        info.append(title);
+
+        if (project.caption) {
+          const caption = document.createElement("p");
+          caption.className = "project-caption";
+          caption.textContent = project.caption;
+          caption.dir = "auto";
+          info.append(caption);
+        }
+
+        card.append(media, info);
+        grid.append(card);
+
+        // Place the invitation after the second sample; otherwise show it at the end.
+        if (index === 1 && visible.length > 2) grid.append(createServicesPromo());
+      });
+
+      if (visible.length <= 2) grid.append(createServicesPromo());
+    }
+
+    search.addEventListener("input", renderProjects);
+
+    (async () => {
+      if (!siteDb) {
+        showEmpty("فعلاً این بخش در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.");
+        return;
+      }
+
+      const { data, error } = await siteDb
+        .from("portfolio_projects")
+        .select("id,title,caption,category,video_path,thumbnail_path,sort_order,created_at")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Portfolio load error:", error);
+        showEmpty("نمایش نمونه‌کارها فعلاً ممکن نیست. لطفاً کمی بعد دوباره تلاش کنید.");
+        return;
+      }
+
+      projects = data || [];
+      makeFilterButtons();
+      renderProjects();
+    })();
+  </script>
+</body>
+</html>

@@ -1,2 +1,5 @@
-# mohammad-ali-hussaini.github.io
-Official personal website of Mohammad Ali Hussaini
+# MAH — Mohammad Ali Hussaini
+
+Personal Website & Portfolio
+
+Learn. Build. Grow.

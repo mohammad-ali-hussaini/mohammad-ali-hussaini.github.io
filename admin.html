@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت | MAH</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10141b;--card:#171e28;--line:#293442;--muted:#9aa8b7;--accent:#42d6c2;--input:#0e131a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e8edf3;font:15px Vazirmatn,sans-serif;line-height:1.8}
+main{max-width:1050px;width:94%;margin:26px auto 60px}.muted,small{color:var(--muted)}a{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:0}h2{font-size:19px;margin:0 0 14px}h3{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:16px 0}
+input,textarea,select{display:block;width:100%;margin:7px 0 13px;padding:11px 12px;border-radius:9px;border:1px solid #344252;background:var(--input);color:white;font:inherit}
+textarea{min-height:105px;resize:vertical}label{display:block;font-weight:500}
+button{padding:9px 15px;border:0;border-radius:9px;background:var(--accent);color:#071411;font:inherit;cursor:pointer;margin:4px}
+button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#293747;color:white}.danger{background:#512c32;color:#fff}.hidden{display:none!important}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#202b38;color:#dce6ee}.tabs button.active{background:var(--accent);color:#071411}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.item{border-top:1px solid var(--line);padding:14px 0}.item:first-child{border-top:0}.item img,.item video{display:block;max-width:100%;max-height:240px;border-radius:9px;margin:10px 0;object-fit:contain;background:#080b10}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}
+.status{display:inline-block;padding:2px 9px;border-radius:20px;background:#263746;color:#cce9e5;font-size:12px}
+.msg{min-height:26px;color:var(--accent)}.hint{font-size:13px;color:var(--muted);margin-top:-7px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:560px){main{width:94%;margin-top:16px}.card{padding:14px}h1{font-size:21px}}
+.admin-skeleton{height:13px;border-radius:8px;margin:12px 0;background:linear-gradient(90deg,#202a35 25%,#2b3744 50%,#202a35 75%);background-size:200% 100%;animation:admin-shimmer 1.35s linear infinite}@keyframes admin-shimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.admin-skeleton{animation:none}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<main>
+<header><div><h1>پنل مدیریت MAH</h1><p class="muted">مدیریت پست‌ها، نمونه‌کارها، خدمات و سفارش‌ها</p></div><a href="updates.html">صفحه آپدیت‌ها</a></header>
+
+<section class="card" id="login">
+<h2>ورود مدیر</h2>
+<form id="loginForm">
+<label for="email">ایمیل</label><input id="email" type="email" required autocomplete="username">
+<label for="password">رمز عبور</label><input id="password" type="password" required autocomplete="current-password">
+<button id="loginBtn">ورود</button>
+</form><p id="loginMsg" class="msg"></p>
+</section>
+
+<section id="panel" class="hidden">
+<div class="row"><p class="muted">وارد حساب مدیریت شده‌اید.</p><button id="logout" class="secondary">خروج</button></div>
+<nav class="tabs" aria-label="بخش‌های مدیریت">
+<button class="active" data-tab="postsPanel">پست‌ها</button>
+<button data-tab="projectsPanel">نمونه‌کارها</button>
+<button data-tab="servicesPanel">خدمات</button>
+<button data-tab="ordersPanel">سفارش‌ها</button>
+</nav>
+
+<section class="panel active" id="postsPanel">
+<div class="card">
+<h2 id="postHeading">انتشار پست جدید</h2>
+<form id="postForm">
+<label for="postTitle">عنوان</label><input id="postTitle" maxlength="180" required>
+<label for="postContent">متن</label><textarea id="postContent" required></textarea>
+<label for="postImage">تصویر (اختیاری، حداکثر ۵ مگابایت)</label><input id="postImage" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="row"><button id="postSave">انتشار پست</button><button type="button" id="postCancel" class="secondary hidden">لغو ویرایش</button></div>
+</form><p class="hint">تاریخ انتشار به‌صورت خودکار ثبت می‌شود.</p><p id="postMsg" class="msg"></p>
+</div>
+<div class="card"><h2>پست‌های موجود</h2><div id="postsList"><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div></div></div>
+</section>
+
+<section class="panel" id="projectsPanel">
+<div class="card">
+<h2 id="projectHeading">افزودن نمونه‌کار ویدیویی</h2>
+<form id="projectForm">
+<label for="projectTitle">عنوان نمونه‌کار</label><input id="projectTitle" maxlength="180" required>
+<label for="projectCaption">توضیحات / کپشن</label><textarea id="projectCaption"></textarea>
+<label for="projectCategory">دسته‌بندی</label><input id="projectCategory" maxlength="80" placeholder="مثلاً تبلیغاتی، معرفی محصول، شبکه‌های اجتماعی">
+<label for="projectVideo">فایل ویدیو (MP4 یا WebM، حداکثر ۱۰ مگابایت)</label><input id="projectVideo" type="file" accept="video/mp4,video/webm">
+<p class="hint">برای نمونه‌کار جدید، انتخاب ویدیو الزامی است. هنگام ویرایش می‌توانی ویدیو را تغییر ندهی.</p>
+<label for="projectThumb">تصویر پیش‌نمایش (JPG، PNG یا WebP؛ حداکثر ۵ مگابایت)</label><input id="projectThumb" type="file" accept="image/jpeg,image/png,image/webp">
+<label class="row" style="justify-content:flex-start"><input id="projectPublished" type="checkbox" checked style="width:auto;margin:0 0 0 8px"> انتشار در وب‌سایت</label>
+<div class="row"><button id="projectSave">ذخیره نمونه‌کار</button><button type="button" id="projectCancel" class="secondary hidden">لغو ویرایش</button></div>
+</form><p id="projectMsg" class="msg"></p>
+</div>
+<div class="card"><h2>نمونه‌کارهای ثبت‌شده</h2><div id="projectsList"><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div></div></div>
+</section>
+
+<section class="panel" id="servicesPanel">
+<div class="card">
+<h2 id="serviceHeading">افزودن خدمت</h2>
+<form id="serviceForm">
+<label for="serviceTitle">نام خدمت</label><input id="serviceTitle" maxlength="150" required>
+<label for="serviceDescription">توضیحات</label><textarea id="serviceDescription"></textarea>
+<label for="servicePrice">قیمت یا توضیح قیمت</label><input id="servicePrice" maxlength="100" placeholder="مثلاً توافقی">
+<label class="row" style="justify-content:flex-start"><input id="serviceActive" type="checkbox" checked style="width:auto;margin:0 0 0 8px"> نمایش در وب‌سایت</label>
+<div class="row"><button id="serviceSave">ذخیره خدمت</button><button type="button" id="serviceCancel" class="secondary hidden">لغو ویرایش</button></div>
+</form><p id="serviceMsg" class="msg"></p>
+</div>
+<div class="card"><h2>خدمات ثبت‌شده</h2><div id="servicesList"><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div></div></div>
+</section>
+
+<section class="panel" id="ordersPanel">
+<div class="card"><h2>سفارش‌های مشتریان</h2><p class="hint">سفارش‌های جدید را بررسی کن و وضعیت هرکدام را به‌روزرسانی کن.</p><button id="reloadOrders" class="secondary">تازه‌سازی</button><p id="orderMsg" class="msg"></p><div id="ordersList"><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div></div></div>
+</section>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient("https://xltfknosateyzoguvsnz.supabase.co","sb_publishable_K51L8bzfYc2rl94sPHxGAQ_YqoOlgSc");
+const ADMIN="80772f4c-99b0-4d8b-a4b1-51e8d410b05c";
+const $=id=>document.getElementById(id);
+let editingPost=null,oldPostImage=null,editingProject=null,editingService=null;
+const videoBucket="portfolio-videos",thumbBucket="portfolio-thumbnails",postBucket="post-images";
+const statuses={new:"جدید",reviewing:"در حال بررسی",contacted:"تماس گرفته شد",in_progress:"در حال انجام",completed:"تکمیل‌شده",cancelled:"لغوشده"};
+function say(id,msg){$(id).textContent=msg}
+function showAdminSkeleton(box,count=3){
+ box.replaceChildren();
+ for(let i=0;i<count;i++){const item=document.createElement("div");item.className="admin-skeleton";item.setAttribute("aria-hidden","true");box.append(item)}
+}
+function safeName(name){return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100)}
+function publicUrl(bucket,path){return path?db.storage.from(bucket).getPublicUrl(path).data.publicUrl:""}
+function storagePathFromUrl(bucket,url){
+ if(!url)return null;
+ const marker="/storage/v1/object/public/"+bucket+"/";
+ const i=url.indexOf(marker);
+ return i<0?null:decodeURIComponent(url.slice(i+marker.length));
+}
+async function removeStorage(bucket,path){if(path){const r=await db.storage.from(bucket).remove([path]);if(r.error)console.warn("Storage cleanup:",r.error.message)}}
+function activateTab(id){
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
+ if(id==="ordersPanel")loadOrders();
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
+function showPanel(){ $("login").classList.add("hidden");$("panel").classList.remove("hidden");loadPosts();loadProjects();loadServices(); }
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error){say("loginMsg","خطا در بررسی نشست: "+error.message);return}
+ if(data.session?.user.id===ADMIN)showPanel();
+ else{if(data.session)await db.auth.signOut();$("login").classList.remove("hidden");$("panel").classList.add("hidden")}
+}
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();$("loginBtn").disabled=true;say("loginMsg","در حال ورود...");
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ $("loginBtn").disabled=false;
+ if(error)return say("loginMsg","خطا در ورود: "+error.message);
+ if(data.user.id!==ADMIN){await db.auth.signOut();return say("loginMsg","این حساب مدیر نیست.")}
+ say("loginMsg","");showPanel();
+};
+$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
+
+// POSTS
+function resetPost(){editingPost=null;oldPostImage=null;$("postForm").reset();$("postHeading").textContent="انتشار پست جدید";$("postSave").textContent="انتشار پست";$("postCancel").classList.add("hidden");say("postMsg","")}
+$("postCancel").onclick=resetPost;
+$("postForm").onsubmit=async e=>{
+ e.preventDefault();$("postSave").disabled=true;say("postMsg","در حال ذخیره...");
+ let uploadedPath=null;
+ try{
+  let image_url=oldPostImage,file=$("postImage").files[0];
+  if(file){
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw Error("نوع یا حجم تصویر مجاز نیست.");
+   const {data:{user}}=await db.auth.getUser();
+   const path=user.id+"/"+Date.now()+"-"+safeName(file.name);
+   const up=await db.storage.from(postBucket).upload(path,file,{upsert:false});if(up.error)throw up.error;
+   uploadedPath=path;image_url=publicUrl(postBucket,path);
+  }
+  const row={title:$("postTitle").value.trim(),content:$("postContent").value.trim(),image_url};
+  const result=editingPost?await db.from("posts").update(row).eq("id",editingPost.id):await db.from("posts").insert(row);
+  if(result.error)throw result.error;
+  if(editingPost&&file&&oldPostImage)await removeStorage(postBucket,storagePathFromUrl(postBucket,oldPostImage));
+  resetPost();say("postMsg","پست با موفقیت ذخیره شد.");loadPosts();
+ }catch(err){if(uploadedPath)await removeStorage(postBucket,uploadedPath);say("postMsg","خطا: "+err.message)}
+ finally{$("postSave").disabled=false}
+};
+async function loadPosts(){
+ const box=$("postsList");showAdminSkeleton(box);
+ const {data,error}=await db.from("posts").select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="خطا: "+error.message;return}
+ box.replaceChildren();if(!data.length){box.textContent="هنوز پستی وجود ندارد.";return}
+ data.forEach(p=>{
+  const el=document.createElement("article");el.className="item";
+  const h=document.createElement("h3");h.textContent=p.title;
+  const d=document.createElement("small");d.textContent=new Date(p.created_at).toLocaleString("fa-IR");
+  const body=document.createElement("p");body.textContent=p.content;
+  el.append(h,d,body);
+  if(p.image_url){const im=document.createElement("img");im.src=p.image_url;im.alt=p.title;el.append(im)}
+  const edit=document.createElement("button");edit.className="secondary";edit.textContent="ویرایش";
+  edit.onclick=()=>{editingPost=p;oldPostImage=p.image_url;$("postTitle").value=p.title;$("postContent").value=p.content;$("postHeading").textContent="ویرایش پست";$("postSave").textContent="ذخیره تغییرات";$("postCancel").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};
+  const del=document.createElement("button");del.className="danger";del.textContent="حذف";
+  del.onclick=async()=>{if(confirm("این پست حذف شود؟")){const r=await db.from("posts").delete().eq("id",p.id);if(r.error)alert(r.error.message);else{await removeStorage(postBucket,storagePathFromUrl(postBucket,p.image_url));loadPosts()}}};
+  el.append(edit,del);box.append(el);
+ });
+}
+
+// PORTFOLIO PROJECTS
+function resetProject(){editingProject=null;$("projectForm").reset();$("projectPublished").checked=true;$("projectHeading").textContent="افزودن نمونه‌کار ویدیویی";$("projectSave").textContent="ذخیره نمونه‌کار";$("projectCancel").classList.add("hidden");say("projectMsg","")}
+$("projectCancel").onclick=resetProject;
+$("projectForm").onsubmit=async e=>{
+ e.preventDefault();$("projectSave").disabled=true;say("projectMsg","در حال ذخیره نمونه‌کار...");
+ let newVideo=null,newThumb=null;
+ try{
+  const video=$("projectVideo").files[0],thumb=$("projectThumb").files[0];
+  if(!editingProject&&!video)throw Error("برای نمونه‌کار جدید باید فایل ویدیو انتخاب کنی.");
+  if(video&&(!["video/mp4","video/webm"].includes(video.type)||video.size>10*1024*1024))throw Error("ویدیو باید MP4 یا WebM و حداکثر ۱۰ مگابایت باشد.");
+  if(thumb&&(!["image/jpeg","image/png","image/webp"].includes(thumb.type)||thumb.size>5*1024*1024))throw Error("تصویر پیش‌نمایش باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
+  const {data:{user}}=await db.auth.getUser();
+  let video_path=editingProject?.video_path||null,thumbnail_path=editingProject?.thumbnail_path||null;
+  if(video){newVideo=user.id+"/"+Date.now()+"-"+safeName(video.name);const r=await db.storage.from(videoBucket).upload(newVideo,video,{upsert:false});if(r.error)throw r.error;video_path=newVideo}
+  if(thumb){newThumb=user.id+"/"+Date.now()+"-"+safeName(thumb.name);const r=await db.storage.from(thumbBucket).upload(newThumb,thumb,{upsert:false});if(r.error)throw r.error;thumbnail_path=newThumb}
+  const row={title:$("projectTitle").value.trim(),caption:$("projectCaption").value.trim()||null,category:$("projectCategory").value.trim()||null,video_path,thumbnail_path,is_published:$("projectPublished").checked};
+  const result=editingProject?await db.from("portfolio_projects").update(row).eq("id",editingProject.id):await db.from("portfolio_projects").insert(row);
+  if(result.error)throw result.error;
+  if(editingProject&&video&&editingProject.video_path)await removeStorage(videoBucket,editingProject.video_path);
+  if(editingProject&&thumb&&editingProject.thumbnail_path)await removeStorage(thumbBucket,editingProject.thumbnail_path);
+  resetProject();say("projectMsg","نمونه‌کار با موفقیت ذخیره شد.");loadProjects();
+ }catch(err){
+  if(newVideo)await removeStorage(videoBucket,newVideo);if(newThumb)await removeStorage(thumbBucket,newThumb);
+  say("projectMsg","خطا: "+err.message);
+ }finally{$("projectSave").disabled=false}
+};
+async function loadProjects(){
+ const box=$("projectsList");showAdminSkeleton(box);
+ const {data,error}=await db.from("portfolio_projects").select("*").order("sort_order").order("created_at",{ascending:false});
+ if(error){box.textContent="خطا: "+error.message;return}
+ box.replaceChildren();if(!data.length){box.textContent="هنوز نمونه‌کاری ثبت نشده است.";return}
+ data.forEach(p=>{
+  const el=document.createElement("article");el.className="item";
+  const h=document.createElement("h3");h.textContent=p.title;
+  const meta=document.createElement("p");meta.className="muted";meta.textContent=(p.category||"بدون دسته‌بندی")+" · "+(p.is_published?"منتشرشده":"پیش‌نویس");
+  el.append(h,meta);
+  if(p.caption){const cap=document.createElement("p");cap.textContent=p.caption;el.append(cap)}
+  if(p.thumbnail_path){const im=document.createElement("img");im.src=publicUrl(thumbBucket,p.thumbnail_path);im.alt=p.title;el.append(im)}
+  if(p.video_path){const v=document.createElement("video");v.src=publicUrl(videoBucket,p.video_path);v.controls=true;v.preload="metadata";el.append(v)}
+  const edit=document.createElement("button");edit.className="secondary";edit.textContent="ویرایش";
+  edit.onclick=()=>{editingProject=p;$("projectTitle").value=p.title;$("projectCaption").value=p.caption||"";$("projectCategory").value=p.category||"";$("projectPublished").checked=p.is_published;$("projectHeading").textContent="ویرایش نمونه‌کار";$("projectSave").textContent="ذخیره تغییرات";$("projectCancel").classList.remove("hidden");activateTab("projectsPanel");window.scrollTo({top:0,behavior:"smooth"})};
+  const del=document.createElement("button");del.className="danger";del.textContent="حذف";
+  del.onclick=async()=>{if(confirm("این نمونه‌کار و فایل‌های آن حذف شوند؟")){const r=await db.from("portfolio_projects").delete().eq("id",p.id);if(r.error){alert(r.error.message);return}await removeStorage(videoBucket,p.video_path);await removeStorage(thumbBucket,p.thumbnail_path);loadProjects()}};
+  el.append(edit,del);box.append(el);
+ });
+}
+
+// SERVICES
+function resetService(){editingService=null;$("serviceForm").reset();$("serviceActive").checked=true;$("serviceHeading").textContent="افزودن خدمت";$("serviceSave").textContent="ذخیره خدمت";$("serviceCancel").classList.add("hidden");say("serviceMsg","")}
+$("serviceCancel").onclick=resetService;
+$("serviceForm").onsubmit=async e=>{
+ e.preventDefault();$("serviceSave").disabled=true;say("serviceMsg","در حال ذخیره...");
+ try{
+  const row={title:$("serviceTitle").value.trim(),description:$("serviceDescription").value.trim()||null,price:$("servicePrice").value.trim()||null,is_active:$("serviceActive").checked};
+  const r=editingService?await db.from("services").update(row).eq("id",editingService.id):await db.from("services").insert(row);
+  if(r.error)throw r.error;resetService();say("serviceMsg","خدمت ذخیره شد.");loadServices();
+ }catch(err){say("serviceMsg","خطا: "+err.message)}finally{$("serviceSave").disabled=false}
+};
+async function loadServices(){
+ const box=$("servicesList");showAdminSkeleton(box);
+ const {data,error}=await db.from("services").select("*").order("sort_order").order("created_at",{ascending:false});
+ if(error){box.textContent="خطا: "+error.message;return}
+ box.replaceChildren();if(!data.length){box.textContent="هنوز خدمتی ثبت نشده است.";return}
+ data.forEach(s=>{
+  const el=document.createElement("article");el.className="item";
+  const h=document.createElement("h3");h.textContent=s.title;
+  const p=document.createElement("p");p.textContent=s.description||"بدون توضیحات";
+  const price=document.createElement("p");price.className="muted";price.textContent="قیمت: "+(s.price||"توافقی")+" · "+(s.is_active?"فعال":"غیرفعال");
+  const edit=document.createElement("button");edit.className="secondary";edit.textContent="ویرایش";edit.onclick=()=>{editingService=s;$("serviceTitle").value=s.title;$("serviceDescription").value=s.description||"";$("servicePrice").value=s.price||"";$("serviceActive").checked=s.is_active;$("serviceHeading").textContent="ویرایش خدمت";$("serviceSave").textContent="ذخیره تغییرات";$("serviceCancel").classList.remove("hidden");activateTab("servicesPanel");window.scrollTo({top:0,behavior:"smooth"})};
+  const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=async()=>{if(confirm("این خدمت حذف شود؟")){const r=await db.from("services").delete().eq("id",s.id);if(r.error)alert(r.error.message);else loadServices()}};
+  el.append(h,p,price,edit,del);box.append(el);
+ });
+}
+
+// ORDERS
+$("reloadOrders").onclick=loadOrders;
+async function loadOrders(){
+ const box=$("ordersList");showAdminSkeleton(box);say("orderMsg","");
+ const {data,error}=await db.from("order_requests").select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="خطا: "+error.message;return}
+ box.replaceChildren();if(!data.length){box.textContent="هنوز سفارشی ثبت نشده است.";return}
+ data.forEach(o=>{
+  const el=document.createElement("article");el.className="item";
+  const h=document.createElement("h3");h.textContent="سفارش #"+o.id+" — "+o.customer_name;
+  const d=document.createElement("small");d.textContent=new Date(o.created_at).toLocaleString("fa-IR");
+  const details=document.createElement("p");details.textContent="کسب‌وکار: "+(o.business_name||"—")+" | خدمت: "+o.service_type;
+  const contact=document.createElement("p");contact.textContent="راه تماس: "+o.contact_method+" — "+o.contact_value;
+  const desc=document.createElement("p");desc.textContent=o.project_description;
+  el.append(h,d,details,contact,desc);
+  if(o.reference_url){const link=document.createElement("a");link.href=o.reference_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="مشاهده لینک مرجع";el.append(link)}
+  const label=document.createElement("label");label.textContent="وضعیت سفارش";
+  const select=document.createElement("select");
+  Object.entries(statuses).forEach(([value,title])=>{const op=document.createElement("option");op.value=value;op.textContent=title;select.append(op)});
+  select.value=o.status||"new";
+  const update=document.createElement("button");update.textContent="ثبت وضعیت";
+  update.onclick=async()=>{update.disabled=true;const r=await db.from("order_requests").update({status:select.value}).eq("id",o.id);update.disabled=false;if(r.error)say("orderMsg","خطا: "+r.error.message);else say("orderMsg","وضعیت سفارش #"+o.id+" به‌روزرسانی شد.")};
+  el.append(label,select,update);box.append(el);
+ });
+}
+checkSession();
+</script>
+</body>
+</html>
