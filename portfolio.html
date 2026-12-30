@@ -47,10 +47,12 @@
     .project-card{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
     .project-media{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#080c11}
     .project-media.has-landscape{aspect-ratio:16/9}
-    .mah-player{position:relative;flex:0 1 100%;width:100%;max-height:min(76svh,560px);aspect-ratio:16/9;overflow:hidden;background:#080c11;color:#fff}
-    .mah-player.is-portrait{flex:0 1 auto}
-    .mah-player video{display:block;width:100%;height:100%;object-fit:contain;background:#080c11}
-    .mah-player-controls{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:12px;background:rgba(8,12,17,.92);transition:opacity .18s ease}
+    .project-media.has-player-shell{height:min(76svh,560px);flex:none}
+    .mah-player{position:relative;flex:0 0 auto;width:100%;height:100%;max-height:100%;overflow:hidden;background:#080c11;color:#fff}
+    .mah-player video[hidden],.mah-player-controls[hidden]{display:none}
+    .mah-player:fullscreen{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto}
+    .mah-player video{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#080c11}
+    .mah-player-controls{position:absolute;z-index:3;inset:auto 0 0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:12px;background:rgba(8,12,17,.92);transition:opacity .18s ease}
     .mah-player.controls-hidden .mah-player-controls{opacity:0;pointer-events:none}
     .mah-player-control{min-width:40px;min-height:40px;padding:6px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer}
     .mah-player-control:hover,.mah-player-control:focus-visible{color:var(--accent);background:rgba(255,255,255,.08)}
@@ -58,12 +60,12 @@
     .mah-player-time{color:#e8edf3;font:12px/1.2 Vazirmatn,sans-serif;white-space:nowrap;direction:ltr}
     .mah-player-range{width:100%;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}
     .mah-player-volume{width:74px;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}
-    .mah-player-loading,.mah-player-error{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:rgba(8,12,17,.74);color:#e8edf3}
+    .mah-player-loading,.mah-player-error{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:rgba(8,12,17,.74);color:#e8edf3}
     .mah-player-loading[hidden],.mah-player-error[hidden]{display:none}
     .mah-player-loading:before{content:"";width:28px;height:28px;border:3px solid rgba(255,255,255,.24);border-top-color:var(--accent);border-radius:50%;animation:mah-player-spin .8s linear infinite}
     .mah-player-loading span{position:absolute;top:calc(50% + 24px);font-size:13px}
     @keyframes mah-player-spin{to{transform:rotate(360deg)}}
-    @media(max-width:560px){.mah-player{max-height:74svh}.mah-player-controls{gap:4px;padding:7px}.mah-player-volume{width:62px}.mah-player-control{min-width:38px;min-height:38px}}
+    @media(max-width:560px){.project-media.has-player-shell{height:74svh}.mah-player-controls{gap:4px;padding:7px}.mah-player-volume{width:62px}.mah-player-control{min-width:38px;min-height:38px}}
     @media(prefers-reduced-motion:reduce){.mah-player-controls{transition:none}.mah-player-loading:before{animation:none}}
     .project-media .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .project-media .play-hint{position:absolute;pointer-events:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#10141bcc;border:1px solid #ffffff55;color:white;font-size:23px}
@@ -244,6 +246,7 @@
 
         if (project.video_path) {
           media.classList.remove("has-landscape");
+          media.classList.add("has-player-shell");
           media.append(createVideoPlayer(project));
         } else if (project.thumbnail_path) {
           const image = document.createElement("img");
@@ -295,16 +298,20 @@
     function setVideoRatio(player, video) {
       if (!video.videoWidth || !video.videoHeight) return;
       const ratio = video.videoWidth / video.videoHeight;
+      if (document.fullscreenElement === player) return;
+      const maxHeight = Math.min(player.parentElement?.clientHeight || window.innerHeight * (window.innerWidth <= 560 ? 0.74 : 0.76), 560);
+      const containerWidth = player.parentElement?.clientWidth || player.clientWidth;
+      const widthLimit = ratio < 0.9 ? Math.min(containerWidth, 360) : containerWidth;
+      const width = Math.min(widthLimit, maxHeight * ratio);
       player.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
+      player.style.width = width + "px";
+      player.style.height = width / ratio + "px";
       if (ratio < 0.9) {
         player.classList.add("is-portrait");
-        const maxHeight = Math.min(window.innerHeight * 0.74, 560);
-        const containerWidth = player.parentElement?.clientWidth || player.clientWidth;
-        player.style.width = Math.min(containerWidth, 360, maxHeight * ratio) + "px";
       } else {
         player.classList.remove("is-portrait");
-        player.style.width = "";
       }
+      player.classList.add("is-ready");
     }
 
     function createVideoPlayer(project) {
@@ -316,15 +323,16 @@
       const video = document.createElement("video");
       video.src = publicFile(VIDEO_BUCKET, project.video_path);
       video.playsInline = true;
-      video.preload = "none";
+      video.preload = "metadata";
       video.tabIndex = 0;
+      video.hidden = true;
       video.setAttribute("aria-label", "ویدیوی نمونه‌کار: " + (project.title || ""));
       if (project.thumbnail_path) video.poster = publicFile(THUMB_BUCKET, project.thumbnail_path);
 
       const loading = document.createElement("div");
       loading.className = "mah-player-loading";
       loading.setAttribute("role", "status");
-      loading.hidden = true;
+      loading.textContent = "";
       const loadingText = document.createElement("span");
       loadingText.textContent = "در حال بارگذاری ویدیو...";
       loading.append(loadingText);
@@ -336,6 +344,7 @@
 
       const controls = document.createElement("div");
       controls.className = "mah-player-controls";
+      controls.hidden = true;
       const play = document.createElement("button");
       play.type = "button";
       play.className = "mah-player-control";
@@ -442,16 +451,29 @@
           console.warn("Fullscreen is unavailable:", fullscreenError);
         }
       });
-      video.addEventListener("loadedmetadata", () => { setVideoRatio(player, video); updateTime(); setLoading(false); });
+      video.addEventListener("loadedmetadata", () => {
+        setVideoRatio(player, video);
+        updateTime();
+        error.hidden = true;
+        video.hidden = false;
+        controls.hidden = false;
+        setLoading(false);
+      });
       video.addEventListener("durationchange", updateTime);
       video.addEventListener("timeupdate", updateTime);
-      video.addEventListener("progress", () => setLoading(false));
       video.addEventListener("waiting", () => setLoading(true));
       video.addEventListener("playing", () => { setLoading(false); updatePlayButton(); showControls(); });
       video.addEventListener("pause", () => { setLoading(false); updatePlayButton(); player.classList.remove("controls-hidden"); });
       video.addEventListener("ended", () => { updatePlayButton(); player.classList.remove("controls-hidden"); });
       video.addEventListener("canplay", () => setLoading(false));
-      video.addEventListener("error", () => { setLoading(false); error.hidden = false; });
+      video.addEventListener("error", () => { setLoading(false); video.hidden = true; controls.hidden = true; error.hidden = false; });
+      player.addEventListener("fullscreenchange", () => {
+        if (document.fullscreenElement === player) {
+          player.style.width = "";
+          player.style.height = "";
+          player.style.aspectRatio = "";
+        } else setVideoRatio(player, video);
+      });
       video.addEventListener("keydown", event => {
         if (event.target !== video) return;
         if (event.key === " " || event.key.toLowerCase() === "k") {
