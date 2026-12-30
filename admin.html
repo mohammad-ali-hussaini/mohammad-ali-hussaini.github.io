@@ -26,6 +26,19 @@ button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#293747;colo
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 @media(max-width:560px){main{width:94%;margin-top:16px}.card{padding:14px}h1{font-size:21px}}
 .admin-skeleton{height:13px;border-radius:8px;margin:12px 0;background:linear-gradient(90deg,#202a35 25%,#2b3744 50%,#202a35 75%);background-size:200% 100%;animation:admin-shimmer 1.35s linear infinite}@keyframes admin-shimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.admin-skeleton{animation:none}}
+.upload-list{display:grid;gap:10px;margin:12px 0}
+.upload-task{min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#111720}
+.upload-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.upload-head strong{flex:1 1 140px;overflow-wrap:anywhere}
+.upload-state{color:var(--muted);font-size:13px}
+.upload-task progress{display:block;width:100%;height:9px;margin:9px 0;accent-color:var(--accent)}
+.upload-task progress::-webkit-progress-bar{background:#293442;border-radius:99px}
+.upload-task progress::-webkit-progress-value{background:var(--accent);border-radius:99px}
+.upload-task progress::-moz-progress-bar{background:var(--accent);border-radius:99px}
+.upload-details{margin:0;color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.upload-error{color:#ffb4ad}
+.upload-retry{margin:8px 0 0}
+@media(max-width:560px){.upload-task{padding:10px}.upload-head strong{flex-basis:100%}}
 </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
@@ -59,7 +72,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 <label for="postContent">متن</label><textarea id="postContent" required></textarea>
 <label for="postImage">تصویر (اختیاری، حداکثر ۵ مگابایت)</label><input id="postImage" type="file" accept="image/jpeg,image/png,image/webp">
 <div class="row"><button id="postSave">انتشار پست</button><button type="button" id="postCancel" class="secondary hidden">لغو ویرایش</button></div>
-</form><p class="hint">تاریخ انتشار به‌صورت خودکار ثبت می‌شود.</p><p id="postMsg" class="msg"></p>
+</form><div id="postUploadProgress" class="upload-list" aria-live="polite"></div><p class="hint">تاریخ انتشار به‌صورت خودکار ثبت می‌شود.</p><p id="postMsg" class="msg"></p>
 </div>
 <div class="card"><h2>پست‌های موجود</h2><div id="postsList"><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div></div></div>
 </section>
@@ -76,7 +89,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 <label for="projectThumb">تصویر پیش‌نمایش (JPG، PNG یا WebP؛ حداکثر ۵ مگابایت)</label><input id="projectThumb" type="file" accept="image/jpeg,image/png,image/webp">
 <label class="row" style="justify-content:flex-start"><input id="projectPublished" type="checkbox" checked style="width:auto;margin:0 0 0 8px"> انتشار در وب‌سایت</label>
 <div class="row"><button id="projectSave">ذخیره نمونه‌کار</button><button type="button" id="projectCancel" class="secondary hidden">لغو ویرایش</button></div>
-</form><p id="projectMsg" class="msg"></p>
+</form><div id="projectUploadProgress" class="upload-list" aria-live="polite"></div><p id="projectMsg" class="msg"></p>
 </div>
 <div class="card"><h2>نمونه‌کارهای ثبت‌شده</h2><div id="projectsList"><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div><div class="admin-skeleton" aria-hidden="true"></div></div></div>
 </section>
@@ -103,7 +116,9 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db=supabase.createClient("https://xltfknosateyzoguvsnz.supabase.co","sb_publishable_K51L8bzfYc2rl94sPHxGAQ_YqoOlgSc");
+const SUPABASE_URL="https://xltfknosateyzoguvsnz.supabase.co";
+const SUPABASE_KEY="sb_publishable_K51L8bzfYc2rl94sPHxGAQ_YqoOlgSc";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const ADMIN="80772f4c-99b0-4d8b-a4b1-51e8d410b05c";
 const $=id=>document.getElementById(id);
 let editingPost=null,oldPostImage=null,editingProject=null,editingService=null;
@@ -123,6 +138,84 @@ function storagePathFromUrl(bucket,url){
  return i<0?null:decodeURIComponent(url.slice(i+marker.length));
 }
 async function removeStorage(bucket,path){if(path){const r=await db.storage.from(bucket).remove([path]);if(r.error)console.warn("Storage cleanup:",r.error.message)}}
+function formatBytes(bytes){
+ if(bytes<1024)return bytes+" B";
+ const units=["KB","MB","GB"];let value=bytes/1024,index=0;
+ while(value>=1024&&index<units.length-1){value/=1024;index++}
+ return value.toFixed(value>=10?1:2)+" "+units[index];
+}
+function createUploadProgress(container,label,file){
+ const task=document.createElement("section");task.className="upload-task";
+ const head=document.createElement("div");head.className="upload-head";
+ const title=document.createElement("strong");title.textContent=label+" · "+file.name;
+ const state=document.createElement("span");state.className="upload-state";state.setAttribute("role","status");state.textContent="در انتظار بارگذاری";
+ const percentage=document.createElement("b");percentage.textContent="0%";
+ const bar=document.createElement("progress");bar.max=100;bar.value=0;bar.setAttribute("aria-label","پیشرفت "+label);
+ const details=document.createElement("p");details.className="upload-details";
+ const start=performance.now();
+ const showDetails=(loaded,speed,eta)=>{
+  details.textContent="بارگذاری‌شده: "+formatBytes(loaded)+" / "+formatBytes(file.size)+" · باقی‌مانده: "+formatBytes(Math.max(file.size-loaded,0))+" · سرعت: "+(speed?formatBytes(speed)+"/s":"در حال محاسبه…")+" · زمان باقی‌مانده: "+(eta===null?"در حال محاسبه…":Math.ceil(eta)+" ثانیه");
+ };
+ showDetails(0,0,null);
+ head.append(title,state,percentage);task.append(head,bar,details);container.append(task);
+ return {
+  update(loaded){
+   const now=performance.now(),elapsed=(now-start)/1000;
+   const ratio=file.size?Math.min(loaded/file.size,1):1;
+   const speed=elapsed>=1?loaded/elapsed:0;
+   const eta=speed>0?(file.size-loaded)/speed:null;
+   bar.value=ratio*100;percentage.textContent=Math.floor(ratio*100)+"%";
+   showDetails(loaded,speed,eta);
+  },
+  state(value,message){
+   state.textContent=message;
+   task.dataset.state=value;
+   if(value==="complete"){
+    const elapsed=Math.max((performance.now()-start)/1000,0.001);
+    bar.value=100;percentage.textContent="100%";showDetails(file.size,file.size/elapsed,0);
+   }
+   if(value==="failed"){state.classList.add("upload-error")}
+  }
+ };
+}
+function showUploadRetry(container,form,message){
+ const error=document.createElement("p");error.className="upload-error";error.textContent="خطا: "+message;
+ const retry=document.createElement("button");retry.type="button";retry.className="secondary upload-retry";retry.textContent="تلاش دوباره";
+ retry.addEventListener("click",()=>form.requestSubmit());
+ container.append(error,retry);
+}
+async function uploadWithProgress(bucket,path,file,progress){
+ let {data,error}=await db.auth.getSession();
+ if(error)throw error;
+ if(!data.session?.access_token)throw new Error("نشست ورود منقضی شده است؛ دوباره وارد پنل شوید.");
+ if(data.session.expires_at&&data.session.expires_at<=Math.floor(Date.now()/1000)+30){
+  const refreshed=await db.auth.refreshSession();
+  if(refreshed.error)throw refreshed.error;
+  data=refreshed.data;
+ }
+ if(!data.session?.access_token)throw new Error("نشست ورود منقضی شده است؛ دوباره وارد پنل شوید.");
+ progress.state("uploading","در حال بارگذاری");
+ const encodedPath=path.split("/").map(encodeURIComponent).join("/");
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();
+  xhr.open("POST",SUPABASE_URL+"/storage/v1/object/"+encodeURIComponent(bucket)+"/"+encodedPath);
+  xhr.setRequestHeader("apikey",SUPABASE_KEY);
+  xhr.setRequestHeader("Authorization","Bearer "+data.session.access_token);
+  xhr.setRequestHeader("Content-Type",file.type||"application/octet-stream");
+  xhr.setRequestHeader("Cache-Control","max-age=3600");
+  xhr.setRequestHeader("x-upsert","false");
+  xhr.upload.addEventListener("progress",event=>progress.update(event.loaded));
+  xhr.addEventListener("load",()=>{
+   let body={};try{body=JSON.parse(xhr.responseText||"{}")}catch{}
+   if(xhr.status>=200&&xhr.status<300){progress.state("complete","بارگذاری کامل شد");resolve(body);return}
+   const message=body.message||body.error||body.error_description||("خطای سرور ("+xhr.status+")");
+   progress.state("failed","بارگذاری ناموفق");reject(new Error(message));
+  });
+  xhr.addEventListener("error",()=>{progress.state("failed","بارگذاری ناموفق");reject(new Error("ارتباط با سرور هنگام بارگذاری قطع شد."))});
+  xhr.addEventListener("abort",()=>{progress.state("failed","بارگذاری متوقف شد");reject(new Error("بارگذاری متوقف شد."))});
+  xhr.send(file);
+ });
+}
 function activateTab(id){
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
@@ -150,7 +243,8 @@ $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 function resetPost(){editingPost=null;oldPostImage=null;$("postForm").reset();$("postHeading").textContent="انتشار پست جدید";$("postSave").textContent="انتشار پست";$("postCancel").classList.add("hidden");say("postMsg","")}
 $("postCancel").onclick=resetPost;
 $("postForm").onsubmit=async e=>{
- e.preventDefault();$("postSave").disabled=true;say("postMsg","در حال ذخیره...");
+ e.preventDefault();if($("postSave").disabled)return;$("postSave").disabled=true;say("postMsg","در حال ذخیره...");
+ const progressBox=$("postUploadProgress");progressBox.replaceChildren();
  let uploadedPath=null;
  try{
   let image_url=oldPostImage,file=$("postImage").files[0];
@@ -158,7 +252,8 @@ $("postForm").onsubmit=async e=>{
    if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw Error("نوع یا حجم تصویر مجاز نیست.");
    const {data:{user}}=await db.auth.getUser();
    const path=user.id+"/"+Date.now()+"-"+safeName(file.name);
-   const up=await db.storage.from(postBucket).upload(path,file,{upsert:false});if(up.error)throw up.error;
+   const progress=createUploadProgress(progressBox,"تصویر پست",file);
+   await uploadWithProgress(postBucket,path,file,progress);
    uploadedPath=path;image_url=publicUrl(postBucket,path);
   }
   const row={title:$("postTitle").value.trim(),content:$("postContent").value.trim(),image_url};
@@ -166,7 +261,7 @@ $("postForm").onsubmit=async e=>{
   if(result.error)throw result.error;
   if(editingPost&&file&&oldPostImage)await removeStorage(postBucket,storagePathFromUrl(postBucket,oldPostImage));
   resetPost();say("postMsg","پست با موفقیت ذخیره شد.");loadPosts();
- }catch(err){if(uploadedPath)await removeStorage(postBucket,uploadedPath);say("postMsg","خطا: "+err.message)}
+ }catch(err){if(uploadedPath)await removeStorage(postBucket,uploadedPath);say("postMsg","خطا: "+err.message);if(progressBox.childElementCount)showUploadRetry(progressBox,$("postForm"),err.message)}
  finally{$("postSave").disabled=false}
 };
 async function loadPosts(){
@@ -190,30 +285,74 @@ async function loadPosts(){
 }
 
 // PORTFOLIO PROJECTS
-function resetProject(){editingProject=null;$("projectForm").reset();$("projectPublished").checked=true;$("projectHeading").textContent="افزودن نمونه‌کار ویدیویی";$("projectSave").textContent="ذخیره نمونه‌کار";$("projectCancel").classList.add("hidden");say("projectMsg","")}
-$("projectCancel").onclick=resetProject;
+let pendingProjectSave=null;
+function resetProject(preserveProgress=false){
+ pendingProjectSave=null;
+ editingProject=null;
+ [...$("projectForm").elements].forEach(element=>{element.disabled=false});
+ $("projectForm").reset();$("projectPublished").checked=true;$("projectHeading").textContent="افزودن نمونه‌کار ویدیویی";$("projectSave").textContent="ذخیره نمونه‌کار";$("projectCancel").classList.add("hidden");$("projectCancel").textContent="لغو ویرایش";if(!preserveProgress)$("projectUploadProgress").replaceChildren();say("projectMsg","");
+}
+$("projectCancel").onclick=async()=>{
+ if(!pendingProjectSave){resetProject();return}
+ $("projectCancel").disabled=true;
+ const pending=pendingProjectSave;
+ const query=db.from("portfolio_projects").select("*");
+ const {data,error}=editingProject
+  ?await query.eq("id",editingProject.id).maybeSingle()
+  :await query.eq("video_path",pending.row.video_path).maybeSingle();
+ if(error){$("projectCancel").disabled=false;say("projectMsg","وضعیت ذخیره بررسی نشد؛ برای جلوگیری از رکورد تکراری، ابتدا دوباره تلاش کنید.");return}
+ const saved=!!data&&Object.entries(pending.row).every(([key,value])=>data[key]===value);
+ if(pending.newVideo&&data?.video_path!==pending.newVideo)await removeStorage(videoBucket,pending.newVideo);
+ if(pending.newThumb&&data?.thumbnail_path!==pending.newThumb)await removeStorage(thumbBucket,pending.newThumb);
+ if(saved){pendingProjectSave=null;resetProject(true);say("projectMsg","نمونه‌کار قبلاً ذخیره شده است.");loadProjects();return}
+ resetProject();
+};
 $("projectForm").onsubmit=async e=>{
- e.preventDefault();$("projectSave").disabled=true;say("projectMsg","در حال ذخیره نمونه‌کار...");
- let newVideo=null,newThumb=null;
+ e.preventDefault();if($("projectSave").disabled)return;$("projectSave").disabled=true;$("projectCancel").disabled=true;say("projectMsg","در حال ذخیره نمونه‌کار...");
+ const progressBox=$("projectUploadProgress");
+ if(pendingProjectSave)progressBox.querySelectorAll(".upload-error,.upload-retry").forEach(item=>item.remove());
+ else progressBox.replaceChildren();
+ let newVideo=null,newThumb=null,video=null,thumb=null;
  try{
-  const video=$("projectVideo").files[0],thumb=$("projectThumb").files[0];
-  if(!editingProject&&!video)throw Error("برای نمونه‌کار جدید باید فایل ویدیو انتخاب کنی.");
-  if(video&&(!["video/mp4","video/webm"].includes(video.type)||video.size>10*1024*1024))throw Error("ویدیو باید MP4 یا WebM و حداکثر ۱۰ مگابایت باشد.");
-  if(thumb&&(!["image/jpeg","image/png","image/webp"].includes(thumb.type)||thumb.size>5*1024*1024))throw Error("تصویر پیش‌نمایش باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
-  const {data:{user}}=await db.auth.getUser();
-  let video_path=editingProject?.video_path||null,thumbnail_path=editingProject?.thumbnail_path||null;
-  if(video){newVideo=user.id+"/"+Date.now()+"-"+safeName(video.name);const r=await db.storage.from(videoBucket).upload(newVideo,video,{upsert:false});if(r.error)throw r.error;video_path=newVideo}
-  if(thumb){newThumb=user.id+"/"+Date.now()+"-"+safeName(thumb.name);const r=await db.storage.from(thumbBucket).upload(newThumb,thumb,{upsert:false});if(r.error)throw r.error;thumbnail_path=newThumb}
-  const row={title:$("projectTitle").value.trim(),caption:$("projectCaption").value.trim()||null,category:$("projectCategory").value.trim()||null,video_path,thumbnail_path,is_published:$("projectPublished").checked};
-  const result=editingProject?await db.from("portfolio_projects").update(row).eq("id",editingProject.id):await db.from("portfolio_projects").insert(row);
+  video=$("projectVideo").files[0];thumb=$("projectThumb").files[0];
+  if(pendingProjectSave){
+   ({newVideo,newThumb,video,thumb}=pendingProjectSave);
+  }else{
+   if(!editingProject&&!video)throw Error("برای نمونه‌کار جدید باید فایل ویدیو انتخاب کنی.");
+   if(video&&(!["video/mp4","video/webm"].includes(video.type)||video.size>10*1024*1024))throw Error("ویدیو باید MP4 یا WebM و حداکثر ۱۰ مگابایت باشد.");
+   if(thumb&&(!["image/jpeg","image/png","image/webp"].includes(thumb.type)||thumb.size>5*1024*1024))throw Error("تصویر پیش‌نمایش باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
+   const {data:{user}}=await db.auth.getUser();
+   let video_path=editingProject?.video_path||null,thumbnail_path=editingProject?.thumbnail_path||null;
+   if(video){newVideo=user.id+"/"+Date.now()+"-"+safeName(video.name);const progress=createUploadProgress(progressBox,"ویدیوی نمونه‌کار",video);await uploadWithProgress(videoBucket,newVideo,video,progress);video_path=newVideo}
+   if(thumb){newThumb=user.id+"/"+Date.now()+"-"+safeName(thumb.name);const progress=createUploadProgress(progressBox,"تصویر پیش‌نمایش",thumb);await uploadWithProgress(thumbBucket,newThumb,thumb,progress);thumbnail_path=newThumb}
+   const row={title:$("projectTitle").value.trim(),caption:$("projectCaption").value.trim()||null,category:$("projectCategory").value.trim()||null,video_path,thumbnail_path,is_published:$("projectPublished").checked};
+   pendingProjectSave={row,newVideo,newThumb,video,thumb};
+   $("projectCancel").textContent="لغو ذخیره";
+   $("projectCancel").classList.remove("hidden");
+   [...$("projectForm").elements].forEach(element=>{if(element.id!=="projectSave"&&element.id!=="projectCancel")element.disabled=true});
+  }
+  const {row}=pendingProjectSave;
+  let result;
+  if(editingProject)result=await db.from("portfolio_projects").update(row).eq("id",editingProject.id);
+  else{
+   const existing=await db.from("portfolio_projects").select("id").eq("video_path",row.video_path).maybeSingle();
+   if(existing.error)throw existing.error;
+   if(existing.data)result={error:null};
+   else result=await db.from("portfolio_projects").insert(row);
+   if(result.error){
+    const confirmed=await db.from("portfolio_projects").select("id").eq("video_path",row.video_path).maybeSingle();
+    if(confirmed.error)throw confirmed.error;
+    if(confirmed.data)result={error:null};
+   }
+  }
   if(result.error)throw result.error;
   if(editingProject&&video&&editingProject.video_path)await removeStorage(videoBucket,editingProject.video_path);
   if(editingProject&&thumb&&editingProject.thumbnail_path)await removeStorage(thumbBucket,editingProject.thumbnail_path);
-  resetProject();say("projectMsg","نمونه‌کار با موفقیت ذخیره شد.");loadProjects();
+  pendingProjectSave=null;resetProject(true);say("projectMsg","نمونه‌کار با موفقیت ذخیره شد.");loadProjects();
  }catch(err){
-  if(newVideo)await removeStorage(videoBucket,newVideo);if(newThumb)await removeStorage(thumbBucket,newThumb);
-  say("projectMsg","خطا: "+err.message);
- }finally{$("projectSave").disabled=false}
+  if(!pendingProjectSave){if(newVideo)await removeStorage(videoBucket,newVideo);if(newThumb)await removeStorage(thumbBucket,newThumb)}
+  say("projectMsg","خطا: "+err.message);if(progressBox.childElementCount)showUploadRetry(progressBox,$("projectForm"),err.message);
+ }finally{$("projectSave").disabled=false;$("projectCancel").disabled=false}
 };
 async function loadProjects(){
  const box=$("projectsList");showAdminSkeleton(box);
