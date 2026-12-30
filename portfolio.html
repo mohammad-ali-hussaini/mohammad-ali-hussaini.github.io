@@ -45,26 +45,26 @@
     .filter-btn.active{background:rgba(66,214,194,.12);border-color:rgba(66,214,194,.45);color:var(--accent)}
     .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:58px}
     .project-card{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
-    .project-media{position:relative;background:#080c11;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
-    .project-media.portrait{aspect-ratio:auto;background:var(--surface)}
-    .video-player{position:relative;display:grid;place-items:center;width:100%;max-width:min(100%,780px);max-height:min(440px,65svh);aspect-ratio:var(--video-ratio,16/9);overflow:hidden;background:#080c11;color:#fff}
-    .video-player.portrait{width:auto;height:min(440px,65svh);max-width:100%}
-    .video-player:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
-    .video-player video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#080c11}
-    .player-loading,.player-error{position:absolute;z-index:2;left:50%;top:50%;max-width:85%;transform:translate(-50%,-50%);padding:8px 12px;border:1px solid #ffffff30;border-radius:8px;background:#10141be8;text-align:center;font-size:13px}
-    .player-loading[hidden],.player-error[hidden]{display:none}
-    .player-error{color:#ffd2cd}
-    .player-controls{position:absolute;z-index:3;inset:auto 0 0;display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(transparent,#070a0ee8 38%);opacity:1;transition:opacity .18s ease}
-    .video-player.controls-hidden .player-controls{opacity:0;pointer-events:none}
-    .player-controls button{display:grid;place-items:center;flex:0 0 38px;min-width:38px;min-height:38px;padding:0;border:1px solid #ffffff35;border-radius:8px;background:#10141bcc;color:#fff;font:inherit;cursor:pointer}
-    .player-controls button:hover,.player-controls button:focus-visible{border-color:var(--accent);color:var(--accent)}
-    .player-timeline{flex:1;min-width:40px;height:24px;margin:0;accent-color:var(--accent);direction:ltr;cursor:pointer}
-    .player-time{flex:0 0 auto;color:#fff;font:12px/1.2 Vazirmatn,sans-serif;direction:ltr;white-space:nowrap}
-    .player-volume{width:74px;height:24px;margin:0;accent-color:var(--accent);direction:ltr}
-    .video-player:fullscreen,.video-player.portrait:fullscreen{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;background:#000}
-    @media(max-width:520px){.player-controls{gap:5px;padding:8px}.player-controls button{flex-basis:36px;min-width:36px;min-height:40px}.player-volume{width:54px}.player-time{font-size:11px}}
-    @media(max-width:380px){.player-controls{flex-wrap:wrap}.player-timeline{order:6;flex-basis:100%}.player-controls button{flex-basis:32px;min-width:32px;min-height:40px}.player-volume{width:44px}.player-time{font-size:10px}}
-    @media(prefers-reduced-motion:reduce){.player-controls{transition:none}}
+    .project-media{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#080c11}
+    .project-media.has-landscape{aspect-ratio:16/9}
+    .mah-player{position:relative;flex:0 1 100%;width:100%;max-height:min(76svh,560px);aspect-ratio:16/9;overflow:hidden;background:#080c11;color:#fff}
+    .mah-player.is-portrait{flex:0 1 auto}
+    .mah-player video{display:block;width:100%;height:100%;object-fit:contain;background:#080c11}
+    .mah-player-controls{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:12px;background:rgba(8,12,17,.92);transition:opacity .18s ease}
+    .mah-player.controls-hidden .mah-player-controls{opacity:0;pointer-events:none}
+    .mah-player-control{min-width:40px;min-height:40px;padding:6px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer}
+    .mah-player-control:hover,.mah-player-control:focus-visible{color:var(--accent);background:rgba(255,255,255,.08)}
+    .mah-player-main-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr}
+    .mah-player-time{color:#e8edf3;font:12px/1.2 Vazirmatn,sans-serif;white-space:nowrap;direction:ltr}
+    .mah-player-range{width:100%;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}
+    .mah-player-volume{width:74px;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}
+    .mah-player-loading,.mah-player-error{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;background:rgba(8,12,17,.74);color:#e8edf3}
+    .mah-player-loading[hidden],.mah-player-error[hidden]{display:none}
+    .mah-player-loading:before{content:"";width:28px;height:28px;border:3px solid rgba(255,255,255,.24);border-top-color:var(--accent);border-radius:50%;animation:mah-player-spin .8s linear infinite}
+    .mah-player-loading span{position:absolute;top:calc(50% + 24px);font-size:13px}
+    @keyframes mah-player-spin{to{transform:rotate(360deg)}}
+    @media(max-width:560px){.mah-player{max-height:74svh}.mah-player-controls{gap:4px;padding:7px}.mah-player-volume{width:62px}.mah-player-control{min-width:38px;min-height:38px}}
+    @media(prefers-reduced-motion:reduce){.mah-player-controls{transition:none}.mah-player-loading:before{animation:none}}
     .project-media .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .project-media .play-hint{position:absolute;pointer-events:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#10141bcc;border:1px solid #ffffff55;color:white;font-size:23px}
     .project-info{padding:18px 20px 20px}
@@ -220,161 +220,6 @@
       return promo;
     }
 
-    function formatVideoTime(seconds) {
-      if (!Number.isFinite(seconds)) return "0:00";
-      const total = Math.max(0, Math.floor(seconds));
-      const minutes = Math.floor(total / 60);
-      return minutes >= 60
-        ? `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`
-        : `${minutes}:${String(total % 60).padStart(2, "0")}`;
-    }
-
-    function makePlayerButton(label, content) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.setAttribute("aria-label", label);
-      button.textContent = content;
-      return button;
-    }
-
-    function createVideoPlayer(project, media) {
-      const player = document.createElement("div");
-      player.className = "video-player";
-      player.tabIndex = 0;
-      player.setAttribute("role", "group");
-      player.setAttribute("aria-label", "ویدیوی نمونه‌کار: " + (project.title || ""));
-
-      const video = document.createElement("video");
-      video.src = publicFile(VIDEO_BUCKET, project.video_path);
-      video.playsInline = true;
-      video.preload = "none";
-      video.setAttribute("controlsList", "nodownload");
-      if (project.thumbnail_path) video.poster = publicFile(THUMB_BUCKET, project.thumbnail_path);
-      video.setAttribute("aria-label", "ویدیوی نمونه‌کار: " + (project.title || ""));
-
-      const loading = document.createElement("div");
-      loading.className = "player-loading";
-      loading.setAttribute("role", "status");
-      loading.textContent = "در حال بارگذاری ویدیو…";
-      loading.hidden = true;
-      const error = document.createElement("div");
-      error.className = "player-error";
-      error.setAttribute("role", "alert");
-      error.hidden = true;
-
-      const controls = document.createElement("div");
-      controls.className = "player-controls";
-      const play = makePlayerButton("پخش ویدیو", "▶");
-      const timeline = document.createElement("input");
-      timeline.className = "player-timeline";
-      timeline.type = "range";
-      timeline.min = "0";
-      timeline.max = "1000";
-      timeline.value = "0";
-      timeline.setAttribute("aria-label", "موقعیت پخش ویدیو");
-      const time = document.createElement("span");
-      time.className = "player-time";
-      time.textContent = "0:00 / 0:00";
-      const mute = makePlayerButton("قطع صدا", "◖");
-      const volume = document.createElement("input");
-      volume.className = "player-volume";
-      volume.type = "range";
-      volume.min = "0";
-      volume.max = "1";
-      volume.step = "0.05";
-      volume.value = String(video.volume);
-      volume.setAttribute("aria-label", "میزان صدا");
-      const fullscreen = makePlayerButton("تمام‌صفحه", "⛶");
-      controls.append(play, timeline, time, mute, volume, fullscreen);
-      player.append(video, loading, error, controls);
-      media.append(player);
-
-      let hideTimer;
-      const showControls = () => {
-        player.classList.remove("controls-hidden");
-        clearTimeout(hideTimer);
-        if (!video.paused && !controls.contains(document.activeElement)) {
-          hideTimer = setTimeout(() => player.classList.add("controls-hidden"), 2600);
-        }
-      };
-      const updateTime = () => {
-        const duration = Number.isFinite(video.duration) ? video.duration : 0;
-        timeline.value = duration ? String(Math.round(video.currentTime / duration * 1000)) : "0";
-        time.textContent = formatVideoTime(video.currentTime) + " / " + formatVideoTime(duration);
-      };
-      const togglePlayback = async () => {
-        error.hidden = true;
-        if (video.paused) {
-          loading.hidden = false;
-          try { await video.play(); }
-          catch { loading.hidden = true; error.textContent = "پخش ویدیو ممکن نیست. لطفاً دوباره تلاش کنید."; error.hidden = false; }
-        } else video.pause();
-      };
-
-      play.addEventListener("click", togglePlayback);
-      video.addEventListener("click", togglePlayback);
-      timeline.addEventListener("input", () => {
-        if (Number.isFinite(video.duration)) video.currentTime = Number(timeline.value) / 1000 * video.duration;
-        showControls();
-      });
-      mute.addEventListener("click", () => { video.muted = !video.muted; });
-      volume.addEventListener("input", () => { video.volume = Number(volume.value); video.muted = video.volume === 0; });
-      fullscreen.addEventListener("click", async () => {
-        try {
-          if (document.fullscreenElement === player) await document.exitFullscreen();
-          else if (player.requestFullscreen) await player.requestFullscreen();
-          else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-        } catch { error.textContent = "تمام‌صفحه در این مرورگر در دسترس نیست."; error.hidden = false; }
-      });
-      player.addEventListener("keydown", event => {
-        if (event.target.matches("button,input")) return;
-        if (event.key === " " || event.key === "k") { event.preventDefault(); togglePlayback(); }
-        else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-          event.preventDefault();
-          video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + (event.key === "ArrowRight" ? 5 : -5)));
-        } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-          event.preventDefault();
-          video.volume = Math.max(0, Math.min(1, video.volume + (event.key === "ArrowUp" ? 0.05 : -0.05)));
-        }
-        showControls();
-      });
-      player.addEventListener("pointermove", showControls);
-      player.addEventListener("pointerdown", showControls);
-      player.addEventListener("focusin", showControls);
-      controls.addEventListener("focusout", () => setTimeout(showControls, 0));
-      video.addEventListener("play", () => { play.textContent = "❚❚"; play.setAttribute("aria-label", "توقف ویدیو"); loading.hidden = false; showControls(); });
-      video.addEventListener("pause", () => { play.textContent = "▶"; play.setAttribute("aria-label", "پخش ویدیو"); loading.hidden = true; showControls(); });
-      video.addEventListener("playing", () => { loading.hidden = true; showControls(); });
-      video.addEventListener("waiting", () => { loading.hidden = false; });
-      video.addEventListener("canplay", () => { loading.hidden = true; });
-      video.addEventListener("loadedmetadata", () => {
-        const ratio = video.videoWidth / video.videoHeight;
-        if (ratio > 0) {
-          player.style.setProperty("--video-ratio", ratio.toFixed(5));
-          player.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-          if (ratio < 0.9) { media.classList.add("portrait"); player.classList.add("portrait"); }
-        }
-        updateTime();
-      });
-      video.addEventListener("timeupdate", updateTime);
-      video.addEventListener("durationchange", updateTime);
-      video.addEventListener("volumechange", () => {
-        volume.value = String(video.volume);
-        mute.textContent = video.muted || video.volume === 0 ? "×" : "◖";
-        mute.setAttribute("aria-label", video.muted || video.volume === 0 ? "فعال کردن صدا" : "قطع صدا");
-      });
-      video.addEventListener("error", () => {
-        loading.hidden = true;
-        error.textContent = video.error?.code === 2
-          ? "ارتباط هنگام دریافت ویدیو قطع شد."
-          : "بارگذاری ویدیو ناموفق بود. لطفاً کمی بعد دوباره تلاش کنید.";
-        error.hidden = false;
-      });
-      player.addEventListener("fullscreenchange", () => {
-        fullscreen.setAttribute("aria-label", document.fullscreenElement === player ? "خروج از تمام‌صفحه" : "تمام‌صفحه");
-      });
-    }
-
     function renderProjects() {
       const term = search.value.trim().toLocaleLowerCase();
       const visible = projects.filter(project => {
@@ -395,10 +240,11 @@
         card.className = "project-card";
 
         const media = document.createElement("div");
-        media.className = "project-media";
+        media.className = "project-media has-landscape";
 
         if (project.video_path) {
-          createVideoPlayer(project, media);
+          media.classList.remove("has-landscape");
+          media.append(createVideoPlayer(project));
         } else if (project.thumbnail_path) {
           const image = document.createElement("img");
           image.className = "thumb";
@@ -445,6 +291,197 @@
 
       if (visible.length <= 2) grid.append(createServicesPromo());
     }
+
+    function setVideoRatio(player, video) {
+      if (!video.videoWidth || !video.videoHeight) return;
+      const ratio = video.videoWidth / video.videoHeight;
+      player.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
+      if (ratio < 0.9) {
+        player.classList.add("is-portrait");
+        const maxHeight = Math.min(window.innerHeight * 0.74, 560);
+        const containerWidth = player.parentElement?.clientWidth || player.clientWidth;
+        player.style.width = Math.min(containerWidth, 360, maxHeight * ratio) + "px";
+      } else {
+        player.classList.remove("is-portrait");
+        player.style.width = "";
+      }
+    }
+
+    function createVideoPlayer(project) {
+      const player = document.createElement("div");
+      player.className = "mah-player";
+      player.setAttribute("role", "group");
+      player.setAttribute("aria-label", "پخش‌کننده ویدیوی نمونه‌کار: " + (project.title || ""));
+
+      const video = document.createElement("video");
+      video.src = publicFile(VIDEO_BUCKET, project.video_path);
+      video.playsInline = true;
+      video.preload = "none";
+      video.tabIndex = 0;
+      video.setAttribute("aria-label", "ویدیوی نمونه‌کار: " + (project.title || ""));
+      if (project.thumbnail_path) video.poster = publicFile(THUMB_BUCKET, project.thumbnail_path);
+
+      const loading = document.createElement("div");
+      loading.className = "mah-player-loading";
+      loading.setAttribute("role", "status");
+      loading.hidden = true;
+      const loadingText = document.createElement("span");
+      loadingText.textContent = "در حال بارگذاری ویدیو...";
+      loading.append(loadingText);
+
+      const error = document.createElement("div");
+      error.className = "mah-player-error";
+      error.textContent = "بارگذاری ویدیو ناموفق بود. اتصال را بررسی کنید و دوباره تلاش کنید.";
+      error.hidden = true;
+
+      const controls = document.createElement("div");
+      controls.className = "mah-player-controls";
+      const play = document.createElement("button");
+      play.type = "button";
+      play.className = "mah-player-control";
+      play.setAttribute("aria-label", "پخش ویدیو");
+      play.textContent = "▶";
+
+      const timeline = document.createElement("input");
+      timeline.type = "range";
+      timeline.className = "mah-player-range";
+      timeline.min = "0";
+      timeline.max = "1000";
+      timeline.value = "0";
+      timeline.setAttribute("aria-label", "موقعیت پخش ویدیو");
+
+      const time = document.createElement("span");
+      time.className = "mah-player-time";
+      time.textContent = "0:00 / 0:00";
+
+      const mainControls = document.createElement("div");
+      mainControls.className = "mah-player-main-controls";
+      const mute = document.createElement("button");
+      mute.type = "button";
+      mute.className = "mah-player-control";
+      mute.setAttribute("aria-label", "بی‌صدا کردن");
+      mute.textContent = "🔊";
+
+      const volume = document.createElement("input");
+      volume.type = "range";
+      volume.className = "mah-player-volume";
+      volume.min = "0";
+      volume.max = "1";
+      volume.step = "0.05";
+      volume.value = String(video.volume);
+      volume.setAttribute("aria-label", "بلندی صدا");
+
+      const fullscreen = document.createElement("button");
+      fullscreen.type = "button";
+      fullscreen.className = "mah-player-control";
+      fullscreen.setAttribute("aria-label", "نمایش تمام‌صفحه");
+      fullscreen.textContent = "⛶";
+
+      mainControls.append(play, time, mute, volume, fullscreen);
+      controls.append(timeline, mainControls);
+      player.append(video, loading, error, controls);
+
+      const formatTime = seconds => {
+        if (!Number.isFinite(seconds)) return "0:00";
+        const total = Math.floor(seconds);
+        return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0");
+      };
+      const updateTime = () => {
+        const duration = Number.isFinite(video.duration) ? video.duration : 0;
+        timeline.value = duration ? String(Math.round(video.currentTime / duration * 1000)) : "0";
+        time.textContent = formatTime(video.currentTime) + " / " + formatTime(duration);
+      };
+      const updatePlayButton = () => {
+        play.textContent = video.paused ? "▶" : "❚❚";
+        play.setAttribute("aria-label", video.paused ? "پخش ویدیو" : "توقف ویدیو");
+      };
+      const updateMuteButton = () => {
+        mute.textContent = video.muted || video.volume === 0 ? "🔇" : "🔊";
+        mute.setAttribute("aria-label", video.muted || video.volume === 0 ? "فعال‌کردن صدا" : "بی‌صدا کردن");
+        volume.value = video.muted ? "0" : String(video.volume);
+      };
+      let hideControlsTimer;
+      const hasKeyboardFocus = () => player.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+      const showControls = () => {
+        player.classList.remove("controls-hidden");
+        clearTimeout(hideControlsTimer);
+        if (!video.paused && !hasKeyboardFocus()) {
+          hideControlsTimer = setTimeout(() => player.classList.add("controls-hidden"), 2600);
+        }
+      };
+      const hideControls = () => {
+        if (!video.paused && !hasKeyboardFocus()) player.classList.add("controls-hidden");
+      };
+      const setLoading = isLoading => { loading.hidden = !isLoading; };
+      play.addEventListener("click", () => {
+        if (video.paused) {
+          error.hidden = true;
+          setLoading(true);
+          video.play().catch(() => {
+            setLoading(false);
+            error.hidden = false;
+            error.textContent = "پخش ویدیو ممکن نشد. دوباره تلاش کنید.";
+          });
+        } else video.pause();
+      });
+      timeline.addEventListener("input", () => {
+        if (Number.isFinite(video.duration)) video.currentTime = Number(timeline.value) / 1000 * video.duration;
+      });
+      mute.addEventListener("click", () => { video.muted = !video.muted; updateMuteButton(); });
+      volume.addEventListener("input", () => {
+        video.volume = Number(volume.value);
+        video.muted = video.volume === 0;
+        updateMuteButton();
+      });
+      fullscreen.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (player.requestFullscreen) await player.requestFullscreen();
+          else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        } catch (fullscreenError) {
+          console.warn("Fullscreen is unavailable:", fullscreenError);
+        }
+      });
+      video.addEventListener("loadedmetadata", () => { setVideoRatio(player, video); updateTime(); setLoading(false); });
+      video.addEventListener("durationchange", updateTime);
+      video.addEventListener("timeupdate", updateTime);
+      video.addEventListener("progress", () => setLoading(false));
+      video.addEventListener("waiting", () => setLoading(true));
+      video.addEventListener("playing", () => { setLoading(false); updatePlayButton(); showControls(); });
+      video.addEventListener("pause", () => { setLoading(false); updatePlayButton(); player.classList.remove("controls-hidden"); });
+      video.addEventListener("ended", () => { updatePlayButton(); player.classList.remove("controls-hidden"); });
+      video.addEventListener("canplay", () => setLoading(false));
+      video.addEventListener("error", () => { setLoading(false); error.hidden = false; });
+      video.addEventListener("keydown", event => {
+        if (event.target !== video) return;
+        if (event.key === " " || event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          video.paused ? video.play().catch(() => {}) : video.pause();
+        } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + (event.key === "ArrowRight" ? 5 : -5)));
+        } else if (event.key.toLowerCase() === "m") {
+          video.muted = !video.muted;
+          updateMuteButton();
+        }
+      });
+      player.addEventListener("pointermove", showControls);
+      player.addEventListener("pointerdown", showControls);
+      player.addEventListener("focusin", showControls);
+      player.addEventListener("focusout", () => setTimeout(hideControls, 0));
+      player.addEventListener("mouseleave", hideControls);
+      updateTime();
+      updatePlayButton();
+      updateMuteButton();
+      return player;
+    }
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".mah-player").forEach(player => {
+        const video = player.querySelector("video");
+        if (video) setVideoRatio(player, video);
+      });
+    }, { passive: true });
 
     search.addEventListener("input", renderProjects);
 
