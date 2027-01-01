@@ -7,7 +7,7 @@
 
   <title>پرتفولیو و نمونه‌کارها | محمدعلی حسینی</title>
 
-  <meta name="description" content="مشاهده نمونه‌کارها و پروژه‌های محمدعلی حسینی؛ مجموعه‌ای از ویدیوهای تبلیغاتی، پروژه‌های توسعه وب و فعالیت‌های تکنولوژیک.">
+  <meta name="description" content="نمونه‌کارهای تدوین ویدیوهای تبلیغاتی، Reels و معرفی خدمات، همراه با نریشن حرفه‌ای فارسی و دری.">
 
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#10141b">
@@ -17,9 +17,9 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_AF">
-  <meta property="og:site_name" content="Mohammad Ali Hussaini">
+  <meta property="og:site_name" content="محمدعلی حسینی">
   <meta property="og:title" content="پرتفولیو و نمونه‌کارها | محمدعلی حسینی">
-  <meta property="og:description" content="نمونه‌ویدیوها، پروژه‌های توسعه وب و کارهای منتخب محمدعلی حسینی را مشاهده کنید.">
+  <meta property="og:description" content="نمونه‌کارهای تدوین ویدیوهای تبلیغاتی، Reels و معرفی خدمات، همراه با نریشن حرفه‌ای فارسی و دری.">
   <meta property="og:url" content="https://mohammad-ali-hussaini.github.io/portfolio.html">
   <meta property="og:image" content="https://mohammad-ali-hussaini.github.io/image/social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -30,7 +30,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="پرتفولیو و نمونه‌کارها | محمدعلی حسینی">
-  <meta name="twitter:description" content="مشاهده پروژه‌ها و نمونه‌کارهای محمدعلی حسینی در زمینه ویدیو و تکنولوژی.">
+  <meta name="twitter:description" content="نمونه‌کارهای تدوین ویدیوهای تبلیغاتی و نریشن حرفه‌ای فارسی و دری.">
   <meta name="twitter:image" content="https://mohammad-ali-hussaini.github.io/image/social-preview.jpg">
   <meta name="twitter:image:alt" content="پیش‌نمایش نمونه‌کارهای محمدعلی حسینی">
 
@@ -43,7 +43,7 @@
     .filter-list{display:flex;gap:8px;flex-wrap:wrap}
     .filter-btn{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer;font:inherit;font-size:13px}
     .filter-btn.active{background:rgba(66,214,194,.12);border-color:rgba(66,214,194,.45);color:var(--accent)}
-    .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:58px}
+    .portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:58px}
     .project-card{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
     .project-media{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#080c11}
     .project-media.has-landscape{aspect-ratio:16/9}
@@ -84,7 +84,8 @@
     .promo-link{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:10px;background:var(--accent);color:#071411;font-weight:800;transition:transform .2s,box-shadow .2s}
     .promo-link:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(66,214,194,.2)}
     .promo-link span{font-size:19px;line-height:1}
-    @media(max-width:700px){.services-promo{align-items:flex-start;flex-direction:column;padding:21px}.promo-copy h2{font-size:19px}.promo-link{width:100%}.portfolio-grid{grid-template-columns:1fr;gap:15px}.project-info{padding:16px}.portfolio-toolbar{align-items:stretch}.portfolio-search{max-width:none;flex-basis:100%}}
+    @media(min-width:700px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.services-promo{align-items:flex-start;flex-direction:column;padding:21px}.promo-copy h2{font-size:19px}.promo-link{width:100%}.portfolio-grid{gap:15px}.project-info{padding:16px}.portfolio-toolbar{align-items:stretch}.portfolio-search{max-width:none;flex-basis:100%}}
   </style>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -110,7 +111,7 @@
       <nav class="desktop-nav" aria-label="منوی اصلی">
         <a href="index.html">خانه</a>
         <a href="about.html">درباره من</a>
-        <a href="updates.html">آپدیت‌ها</a>
+        <a href="updates.html">تازه‌ها</a>
         <a class="active" href="portfolio.html">پرتفولیو</a>
         <a href="services.html">خدمات</a>
       </nav>
@@ -119,10 +120,11 @@
 
   <main class="container">
     <section class="page-intro">
-      <div class="eyebrow">SELECTED WORK</div>
-      <h1>پرتفولیو</h1>
-      <p>نمونه‌کارها و پروژه‌هایی که ساخته‌ام یا روی آن‌ها کار کرده‌ام.</p>
+      <div class="eyebrow">نمونه‌کارهای ویدیویی</div>
+      <h1>تدوین تبلیغاتی و نریشن</h1>
+      <p>ویدیوهای کوتاه معرفی محصول و خدمات، آمادهٔ انتشار در شبکه‌های اجتماعی.</p>
     </section>
+    <p><a class="promo-link" href="https://wa.me/93776426829" target="_blank" rel="noopener noreferrer">سفارش تدوین ویدیو در واتساپ</a></p>
 
     <section class="portfolio-toolbar" aria-label="جست‌وجو و دسته‌بندی">
       <input id="portfolioSearch" class="portfolio-search" type="search" placeholder="جست‌وجو در نمونه‌کارها..." aria-label="جست‌وجو در نمونه‌کارها">
@@ -132,26 +134,26 @@
     <section id="portfolioGrid" class="portfolio-grid" aria-live="polite">
       <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line medium"></div><div class="skeleton skeleton-line"></div></div><div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line medium"></div><div class="skeleton skeleton-line"></div></div>
     </section>
-    <p class="portfolio-footnote">می‌خواهی پروژه ات را شروع کنی؟ می‌توانی از بخش خدمات سفارش بدهی.</p>
+    <p class="portfolio-footnote">برای شروع پروژه‌تان می‌توانید از طریق واتساپ سفارش دهید.</p>
   </main>
 
   <section class="container social-section" aria-label="شبکه‌های اجتماعی">
     <h2 class="social-title">در ارتباط باشیم</h2>
     <div class="social-links">
-      <a class="social-link" href="https://www.facebook.com/mohammad.ali.hussaini.tech" target="_blank" rel="noopener noreferrer"><b>f</b> Facebook</a>
-      <a class="social-link" href="https://www.instagram.com/mohammad.ali.hussaini.tech" target="_blank" rel="noopener noreferrer"><b>◎</b> Instagram</a>
-      <a class="social-link" href="https://github.com/mohammad-ali-hussaini" target="_blank" rel="noopener noreferrer"><b>⌘</b> GitHub</a>
-      <a class="social-link" href="https://www.linkedin.com/in/mohammad-ali-hussaini" target="_blank" rel="noopener noreferrer"><b>in</b> LinkedIn</a>
+      <a class="social-link" href="https://www.facebook.com/mohammad.ali.hussaini.tech" target="_blank" rel="noopener noreferrer"><b>f</b> فیسبوک</a>
+      <a class="social-link" href="https://www.instagram.com/mohammad.ali.hussaini.tech" target="_blank" rel="noopener noreferrer"><b>◎</b> اینستاگرام</a>
+      <a class="social-link" href="https://github.com/mohammad-ali-hussaini" target="_blank" rel="noopener noreferrer"><b>⌘</b> گیت‌هاب</a>
+      <a class="social-link" href="https://www.linkedin.com/in/mohammad-ali-hussaini" target="_blank" rel="noopener noreferrer"><b>in</b> لینکدین</a>
     </div>
   </section>
 
   <footer class="site-footer">
-    <div class="container">© <span id="year"></span> MAH · Learn. Build. Grow.</div>
+    <div class="container">© <span id="year"></span> MAH · تدوین ویدیو و نریشن حرفه‌ای</div>
   </footer>
   <nav class="mobile-nav" aria-label="ناوبری موبایل">
     <a href="index.html">خانه</a>
     <a href="about.html">درباره</a>
-    <a href="updates.html">آپدیت‌ها</a>
+    <a href="updates.html">تازه‌ها</a>
     <a class="active" href="portfolio.html">پرتفولیو</a>
     <a href="services.html">خدمات</a>
   </nav>
@@ -174,6 +176,17 @@
       return siteDb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
     }
 
+    function displayCategory(category) {
+      const value = (category || "").trim();
+      if (!value) return "تدوین ویدیو";
+      if (/product|محصول|advertis|تبلیغ/i.test(value)) return "تبلیغات محصول";
+      if (/service|خدمات/i.test(value)) return "معرفی خدمات";
+      if (/reel|tiktok|social|شبکه.?های اجتماعی/i.test(value)) return "Reels و TikTok";
+      if (/voice|narrat|گویند|نریشن/i.test(value)) return "نریشن";
+      if (/video|edit|ویدیو|تدوین/i.test(value)) return "تدوین ویدیو";
+      return /[\u0600-\u06FF]/.test(value) ? value : "تدوین ویدیو";
+    }
+
     function showEmpty(message) {
       const box = document.createElement("div");
       box.className = "portfolio-empty";
@@ -188,7 +201,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "filter-btn" + (category === activeCategory ? " active" : "");
-        button.textContent = category;
+        button.textContent = category === "همه" ? category : displayCategory(category);
         button.addEventListener("click", () => {
           activeCategory = category;
           makeFilterButtons();
@@ -205,16 +218,18 @@
       copy.className = "promo-copy";
       const kicker = document.createElement("span");
       kicker.className = "promo-kicker";
-      kicker.textContent = "LET'S WORK TOGETHER";
+      kicker.textContent = "برای کسب‌وکارتان";
       const heading = document.createElement("h2");
       heading.textContent = "برای پروژه بعدی‌ات آماده‌ای؟";
       const description = document.createElement("p");
-      description.textContent = "اگر به یک ویدیوی تبلیغاتی یا محتوای دیجیتال حرفه‌ای نیاز داری، خدمات را ببین و درخواستت را ثبت کن.";
+      description.textContent = "برای تدوین ویدیوی تبلیغاتی کوتاه یا ضبط نریشن فارسی و دری سفارش دهید.";
       copy.append(kicker, heading, description);
       const link = document.createElement("a");
       link.className = "promo-link";
-      link.href = "services.html#order";
-      link.append(document.createTextNode("مشاهده خدمات و ثبت سفارش "));
+      link.href = "https://wa.me/93776426829";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append(document.createTextNode("سفارش تدوین ویدیو در واتساپ "));
       const arrow = document.createElement("span");
       arrow.textContent = "←";
       link.append(arrow);
@@ -265,15 +280,13 @@
         const info = document.createElement("div");
         info.className = "project-info";
 
-        if (project.category) {
-          const category = document.createElement("span");
-          category.className = "project-category";
-          category.textContent = project.category;
-          info.append(category);
-        }
+        const category = document.createElement("span");
+        category.className = "project-category";
+        category.textContent = displayCategory(project.category);
+        info.append(category);
 
         const title = document.createElement("h2");
-        title.textContent = project.title || "بدون عنوان";
+        title.textContent = project.title || "نمونه‌کار ویدیویی";
         title.dir = "auto";
         info.append(title);
 
@@ -526,7 +539,10 @@
         return;
       }
 
-      projects = data || [];
+      const unrelatedProject = /توسعه\s*وب|برنامه.?نویسی|کدنویسی|فناوری|تکنولوژی|web development|web developer|programming|developer|automation/i;
+      projects = (data || []).filter(project =>
+        !unrelatedProject.test(`${project.title || ""} ${project.caption || ""} ${project.category || ""}`)
+      );
       makeFilterButtons();
       renderProjects();
     })();
